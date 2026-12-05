@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iron Kingdom Sidebar</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    scroll-behavior: smooth;
+  }
+  body.bg-hidden #ik-main-box {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+  /* Blue Solar Scanner Line */
+  #solar-scanner {
+    position: fixed;
+    top: -12px;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #38bdf8, #e0f2fe, #38bdf8, transparent);
+    box-shadow: 0 0 14px 4px rgba(56, 189, 248, 0.9);
+    pointer-events: none;
+    opacity: 0;
+    z-index: 9998;
+  }
+  #solar-scanner.scanning {
+    animation: scanSweep 1.6s ease-in-out forwards;
+  }
+  @keyframes scanSweep {
+    0% { top: 0%; opacity: 1; }
+    90% { top: 100%; opacity: 1; }
+    100% { top: 100%; opacity: 0; }
+  }
+  /* Confetti */
+  #confetti-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 9997;
+  }
+  .confetti-piece {
+    position: absolute;
+    top: -12px;
+    width: 8px;
+    height: 12px;
+    border-radius: 2px;
+    animation: confettiFall linear forwards;
+  }
+  @keyframes confettiFall {
+    to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+  }
+  /* Corner Toolbox */
+  #toolbox-toggle {
+    position: fixed;
+    right: 12px;
+    bottom: 12px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #334155, #0f172a);
+    border: 2px solid #facc15;
+    color: #facc15;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(250, 204, 21, 0.55);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  #toolbox-panel {
+    position: fixed;
+    right: 12px;
+    bottom: 60px;
+    width: 175px;
+    background: #1c2029;
+    border: 2px solid #94a3b8;
+    border-top: 3px solid #facc15;
+    border-radius: 12px;
+    padding: 8px;
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.8);
+    z-index: 9999;
+  }
+  #toolbox-panel.open { display: flex; }
+  .tb-btn {
+    background: #111318;
+    border: 1px solid #64748b;
+    border-radius: 7px;
+    color: #f8fafc;
+    font: 700 11.5px 'Segoe UI', sans-serif;
+    padding: 6px 8px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .tb-btn:hover { border-color: #facc15; background: #1e293b; }
+  .tb-row { display: flex; gap: 6px; }
+  .tb-row .tb-btn { flex: 1; text-align: center; font-size: 13px; }
+</style>
+</head>
+<body>
+
+<div id="solar-scanner"></div>
+<div id="confetti-layer"></div>
+
+<button id="toolbox-toggle" title="Kingdom Toolbox">⚙️</button>
+<div id="toolbox-panel">
+  <div style="font:900 11px 'Segoe UI',sans-serif;color:#facc15;letter-spacing:1px;text-align:center;border-bottom:1px solid #334155;padding-bottom:4px">🛠️ KINGDOM TOOLS</div>
+  <button class="tb-btn" id="btn-bg">🎨 Toggle Background</button>
+  <button class="tb-btn" id="btn-scan">🛰️ Solar Scanner</button>
+  <button class="tb-btn" id="btn-confetti">🎉 Drop Confetti</button>
+  <div class="tb-row">
+    <button class="tb-btn" id="btn-up" title="Scroll to Top">⬆️</button>
+    <button class="tb-btn" id="btn-down" title="Scroll to Bottom">⬇️</button>
+  </div>
+</div>
+<div id="ik-main-box" style="width: 100%; background: linear-gradient(180deg,#1e222b,#0e1015); font: 700 12px 'Segoe UI',sans-serif; padding: 9px; color: #fff; border: 4px solid #94a3b8; border-radius: 20px; box-shadow: 0 0 14px #cbd5e1,0 0 30px #94a3b8,inset 0 0 20px #64748b; box-sizing: border-box; text-align: center;">
+<div style="margin-bottom: 9px; border: 2px solid #94a3b8; border-radius: 14px; overflow: hidden; box-shadow: 0 0 12px #94a3b8; background: linear-gradient(90deg,#f8fafc,#cbd5e1,#1d4ed8,#064e3b,#dc2626,#facc15,#f8fafc);"><marquee behavior="scroll" direction="right" scrollamount="10" style="color: #0a0b10; font: 900 17px/21px 'Segoe UI',sans-serif; padding: 4px 0; letter-spacing: 2px;">🛡️ <b style="font-size: 20px; color: #facc15; text-shadow: 0 0 4px #000;">♛</b> IRON KINGDOM <b style="font-size: 20px; color: #facc15; text-shadow: 0 0 4px #000;">♛</b> 🛡️</marquee></div>
+<div style="background: #1c2029; border: 2px solid #94a3b8; border-radius: 12px; padding: 8px 6px; margin-bottom: 9px;">
+<div style="font: 900 15px 'Segoe UI',sans-serif; white-space: nowrap; text-shadow: 0 0 8px #94a3b8;">⚔️ @Ryan-Saxena ⚔️</div>
+<div style="display: inline-block; margin-top: 4px; padding: 2px 8px; background: #334155; border: 1px solid #94a3b8; border-radius: 99px; font-size: 9.5px; letter-spacing: 1.2px; white-space: nowrap;">👑 KING OF IRON KINGDOM 👑</div>
+</div>
+<div style="background: #1c2029; border: 2px solid #facc15; border-radius: 12px; padding: 8px 4px; margin-bottom: 9px;">
+<div style="font: 900 14px 'Segoe UI',sans-serif; color: #facc15; letter-spacing: 1.5px; margin-bottom: 5px; white-space: nowrap;">♞ KNIGHTS ♞</div>
+<span style="display: block; width: fit-content; margin: 0 auto 4px; padding: 2px 8px; background: #111318; border: 1px solid #facc15; border-radius: 99px; font-size: 10px; color: #facc15; white-space: nowrap;">Lead Knight - @RealtoMichael</span> <span style="display: block; width: fit-content; margin: 0 auto 4px; padding: 2px 7px; background: #111318; border: 1px solid #cbd5e1; border-radius: 99px; font-size: 9.5px; color: #cbd5e1; white-space: nowrap;">Knight - @Raptorblue765 (Senior assistant)</span> <span style="display: block; width: fit-content; margin: 0 auto 4px; padding: 2px 8px; background: #111318; border: 1px solid #34d399; border-radius: 99px; font-size: 10px; color: #34d399; white-space: nowrap;">Knight - @The1Liam</span> <span style="display: block; width: fit-content; margin: 0 auto 4px; padding: 2px 8px; background: #111318; border: 1px solid #3b82f6; border-radius: 99px; font-size: 10px; color: #3b82f6; white-space: nowrap;">Knight - @Tony9jh</span> <span style="display: block; width: fit-content; margin: 0 auto; padding: 2px 8px; background: #111318; border: 1px solid #f43f5e; border-radius: 99px; font-size: 10px; color: #f43f5e; white-space: nowrap;">Knight - @Dakshan_V</span></div>
+<div style="background: #1c2029; border-top: 3px solid #94a3b8; border-bottom: 3px solid #facc15; border-radius: 12px; padding: 8px 6px; margin-bottom: 9px;">
+<div style="font: 900 13px 'Segoe UI',sans-serif; color: #facc15; letter-spacing: 1px; margin-bottom: 6px;">📜 HOW IRON KINGDOM WAS BORN 📜</div>
+<div style="background: #111318; border-left: 4px solid #facc15; border-right: 4px solid #94a3b8; border-radius: 6px; padding: 6px; font: 600 11px/1.4 'Segoe UI',sans-serif; color: #f8fafc; text-align: left;">Founded in September 2025 as a friend group of 5 alongside <b style="color: #fde047;">@ClydeFan</b>, <b style="color: #fde047;">@Momo677890</b>, <b style="color: #fde047;">@Kiyotaka-Youcef</b>, and <b style="color: #fde047;">@Khisraw-Hamzad</b>, <b style="color: #cbd5e1;">Iron Kingdom</b> was hit by three ban attacks from untrusted admins that drove everyone away. Opening the gates to the public built the <b style="color: #facc15;">300+ member</b> empire standing today&mdash;and over a year later, two of the original crew finally returned (with one later closing their account).</div>
+</div>
+<div style="background: #1c2029; border-top: 3px solid #94a3b8; border-bottom: 3px solid #cbd5e1; border-radius: 12px; padding: 8px 6px; margin-bottom: 9px;">
+<div style="font: 900 14px 'Segoe UI',sans-serif; color: #cbd5e1; letter-spacing: 1.5px; margin-bottom: 7px; white-space: nowrap;">🏰 SHARED CLUBS 🏰</div>
+<div style="background: repeating-linear-gradient(45deg,#ea580c,#ea580c 10px,#111318 10px,#111318 20px); border: 2px solid #fb923c; border-radius: 8px; padding: 7px 4px; margin-bottom: 6px; text-shadow: 0 1px 3px #000; box-shadow: 0 0 8px rgba(251,146,60,.35),inset 0 1px 0 #fed7aa; white-space: nowrap;"><a href="https://chess.com" style="color: #fff; text-decoration: none; font-weight: 900;">🐯 IRON TIGER 🐯</a></div>
+<div style="background: linear-gradient(180deg,#334155,#0f172a); border: 2px solid #94a3b8; border-radius: 8px; padding: 7px 4px; margin-bottom: 6px; text-shadow: 0 1px 3px #000; box-shadow: 0 0 8px rgba(148,163,184,.35),inset 0 1px 0 #cbd5e1; white-space: nowrap;"><a href="https://chess.com" style="color: #f1f5f9; text-decoration: none; font-weight: 900;">⛓️ IRON ASYLUM ⛓️</a></div>
+<div style="background: linear-gradient(180deg,#ca8a04,#713f12); border: 2px solid #fde047; border-radius: 8px; padding: 7px 4px; margin-bottom: 6px; text-shadow: 0 1px 3px #000; box-shadow: 0 0 8px rgba(253,224,71,.35),inset 0 1px 0 #fef08a; white-space: nowrap;"><a href="https://chess.com" style="color: #fff; text-decoration: none; font-weight: 900;"><b style="color: #fef08a;">♛</b> IRON SUPER CROWN 67 <b style="color: #fef08a;">♛</b></a></div>
+<div style="background: linear-gradient(180deg,#e2e8f0,#94a3b8); border: 2px solid #f8fafc; border-radius: 8px; padding: 7px 4px; margin-bottom: 6px; box-shadow: 0 0 8px rgba(226,232,240,.35),inset 0 1px 0 #fff; white-space: nowrap;"><a href="https://chess.com" style="color: #0f172a; text-decoration: none; font-weight: 900;">☁ IRON CLOUDS GAMBIT ☁</a></div>
+<div style="background: linear-gradient(180deg,#2563eb,#172554); border: 2px solid #60a5fa; border-radius: 8px; padding: 7px 4px; margin-bottom: 6px; text-shadow: 0 1px 3px #000; box-shadow: 0 0 8px rgba(96,165,250,.35),inset 0 1px 0 #bfdbfe; white-space: nowrap;"><a href="https://chess.com" style="color: #fff; text-decoration: none; font-weight: 900;">A IRON RATECLIMBER A</a></div>
+<div style="background: #111318; border: 2px dashed #475569; border-radius: 8px; padding: 6px; margin-bottom: 5px; font-weight: 900; color: #64748b;">EMPTY SLOT</div>
+<div style="background: #111318; border: 2px dashed #475569; border-radius: 8px; padding: 6px; margin-bottom: 5px; font-weight: 900; color: #64748b;">EMPTY SLOT</div>
+<div style="background: #111318; border: 2px dashed #475569; border-radius: 8px; padding: 6px; font-weight: 900; color: #64748b;">EMPTY SLOT</div>
+</div>
+<div style="background:#1c2029;border-top:3px solid #94a3b8;border-bottom:3px solid #cbd5e1;border-radius:12px;padding:8px 6px;margin-bottom:9px">
+<div style="font:900 14px 'Segoe UI',sans-serif;color:#cbd5e1;letter-spacing:1.5px;margin-bottom:7px;white-space:nowrap">📜 IMPORTANT FORUMS 📜</div>
+<div style="background:linear-gradient(180deg,#eab308,#713f12);border:2px solid #fde047;border-radius:8px;padding:7px;margin-bottom:5px"><a href="https://chess.com" style="color:#fff;text-decoration:none;font-weight:900">Code of Conduct</a></div>
+<div style="background:linear-gradient(180deg,#94a3b8,#334155);border:2px solid #e2e8f0;border-radius:8px;padding:7px;margin-bottom:5px"><a href="https://chess.com" style="color:#fff;text-decoration:none;font-weight:900">Partnerships</a></div>
+<div style="background:linear-gradient(180deg,#047857,#022c22);border:2px solid #34d399;border-radius:8px;padding:7px;margin-bottom:5px"><a href="https://chess.com" style="color:#fff;text-decoration:none;font-weight:900">Advertising Forum</a></div>
+<div style="background:linear-gradient(180deg,#1d4ed8,#172554);border:2px solid #60a5fa;border-radius:8px;padding:7px;margin-bottom:5px"><a href="https://chess.com" style="color:#fff;text-decoration:none;font-weight:900">Suggestion Forum</a></div>
+<div style="background:linear-gradient(180deg,#b91c1c,#450a0a);border:2px solid #f87171;border-radius:8px;padding:7px"><a href="https://chess.com" style="color:#fff;text-decoration:none;font-weight:900">Issue Forum</a></div>
+</div>
+
+<div style="background:#1c2029;border-top:3px solid #94a3b8;border-bottom:3px solid #facc15;border-radius:12px;padding:8px 6px;margin-bottom:9px">
+<div style="font:900 14px 'Segoe UI',sans-serif;color:#facc15;letter-spacing:1.5px;margin-bottom:6px;white-space:nowrap">📜 ROYAL DECREE 📜</div>
+<div style="background:#111318;border-left:4px solid #facc15;border-right:4px solid #94a3b8;border-radius:6px;padding:6px;font:700 11px/1.35 'Segoe UI',sans-serif;color:#f8fafc">"One Kingdom. One Army. Every Move Counts."</div>
+</div>
+
+<div style="background:#1c2029;border-top:3px solid #facc15;border-bottom:3px solid #94a3b8;border-radius:12px;padding:8px 6px;margin-bottom:9px">
+<div style="font:900 14px 'Segoe UI',sans-serif;color:#cbd5e1;letter-spacing:1.5px;margin-bottom:6px;white-space:nowrap">🛡️ KINGDOM RANKS 🛡️</div>
+<p style="margin:0 0 4px;background:#111318;border-left:4px solid #64748b;border-radius:6px;padding:4px 6px;font-size:10.5px;color:#94a3b8;text-align:left">⚔️ <b>Soldier:</b> Join Iron Kingdom</p>
+<p style="margin:0 0 4px;background:#111318;border-left:4px solid #cbd5e1;border-radius:6px;padding:4px 6px;font-size:10.5px;color:#cbd5e1;text-align:left">🛡️ <b>Iron Marshal:</b> Active Club Fighter</p>
+<p style="margin:0 0 4px;background:#111318;border-left:4px solid #38bdf8;border-radius:6px;padding:4px 6px;font-size:10.5px;color:#7dd3fc;text-align:left">🎖️ <b>General:</b> Battle Commander</p>
+<p style="margin:0 0 4px;background:#111318;border-left:4px solid #34d399;border-radius:6px;padding:4px 6px;font-size:10.5px;color:#6ee7b7;text-align:left">🔰 <b>Iron Guard:</b> Elite Defender</p>
+<p style="margin:0;background:#111318;border-left:4px solid #facc15;border-radius:6px;padding:4px 6px;font-size:10.5px;color:#fde047;text-align:left">♞ <b>Knight:</b> Leadership</p>
+</div>
+
+<div style="background:#1c2029;border-top:3px solid #facc15;border-bottom:3px solid #94a3b8;border-radius:12px;padding:8px 6px;margin-bottom:9px">
+<div style="font:900 14px 'Segoe UI',sans-serif;color:#facc15;letter-spacing:1.5px;margin-bottom:6px;white-space:nowrap">🏆 MVP 🏆</div>
+<div style="background:#111318;border:1.5px solid #facc15;border-radius:8px;padding:6px">
+<div style="font-weight:900;margin-bottom:4px;white-space:nowrap">⚔️ @MVPMember ⚔️</div>
+<b style="display:inline-block;background:#eab308;border:1.5px solid #fef08a;border-radius:5px;padding:2px 10px;font-size:10px;letter-spacing:1.5px;color:#111318;white-space:nowrap">BEST SOLDIER</b>
+</div>
+</div>
+
+<div style="background:#1c2029;border-top:3px solid #dc2626;border-bottom:3px solid #facc15;border-radius:12px;padding:8px 6px;margin-bottom:9px">
+<div style="font:900 14px 'Segoe UI',sans-serif;color:#facc15;letter-spacing:1.5px;margin-bottom:6px;white-space:nowrap">🎖️ TITLED SOLDIERS 🎖️</div>
+<div style="background:#111318;border-left:4px solid #dc2626;border-right:4px solid #dc2626;border-radius:6px;padding:5px;margin-bottom:4px"><b style="background:#991b1b;border:1px solid #f87171;border-radius:4px;padding:1px 5px;font-size:10px;margin-right:5px">FM</b>@Ranyred<div style="font-size:10px;color:#fca5a5">FIDE Master</div></div>
+<div style="background:#111318;border-left:4px solid #dc2626;border-right:4px solid #dc2626;border-radius:6px;padding:5px;margin-bottom:4px"><b style="background:#991b1b;border:1px solid #f87171;border-radius:4px;padding:1px 5px;font-size:10px;margin-right:5px">IM</b>@ChanelinmyYSL<div style="font-size:10px;color:#fca5a5">International Master</div></div>
+<p style="margin:0;background:#111318;border:1.5px dashed #475569;border-radius:6px;padding:5px;font-size:11px;color:#64748b">EMPTY TITLED SLOT</p>
+</div>
+<div style="background:#1c2029;border-top:3px solid #facc15;border-bottom:3px solid #cbd5e1;border-radius:12px;padding:8px 6px;margin-bottom:9px">
+<div style="font:900 14px 'Segoe UI',sans-serif;color:#facc15;letter-spacing:1.5px;margin-bottom:6px;white-space:nowrap">🏛️ HALL OF FAME 🏛️</div>
+<div style="background:#111318;border:1px solid #facc15;border-radius:6px;padding:5px;margin-bottom:4px;font-size:11px;white-space:nowrap">⚔️ @Soldier1 <b style="background:#eab308;border-radius:4px;padding:1px 6px;font-size:9px;color:#111318;margin-left:4px">BEST SOLDIER</b></div>
+<div style="background:#111318;border:1px solid #facc15;border-radius:6px;padding:5px;margin-bottom:4px;font-size:11px;white-space:nowrap">⚔️ @Soldier2 <b style="background:#eab308;border-radius:4px;padding:1px 6px;font-size:9px;color:#111318;margin-left:4px">BEST SOLDIER</b></div>
+<div style="background:#111318;border:1px solid #facc15;border-radius:6px;padding:5px;margin-bottom:4px;font-size:11px;white-space:nowrap">⚔️ @Soldier3 <b style="background:#eab308;border-radius:4px;padding:1px 6px;font-size:9px;color:#111318;margin-left:4px">BEST SOLDIER</b></div>
+<div style="background:#111318;border:1px solid #facc15;border-radius:6px;padding:5px;margin-bottom:4px;font-size:11px;white-space:nowrap">⚔️ @Soldier4 <b style="background:#eab308;border-radius:4px;padding:1px 6px;font-size:9px;color:#111318;margin-left:4px">BEST SOLDIER</b></div>
+<div style="background:#111318;border:1px solid #facc15;border-radius:6px;padding:5px;font-size:11px;white-space:nowrap">⚔️ @Soldier5 <b style="background:#eab308;border-radius:4px;padding:1px 6px;font-size:9px;color:#111318;margin-left:4px">BEST SOLDIER</b></div>
+</div>
+
+<div style="background:#1c2029;border-top:3px solid #facc15;border-bottom:3px solid #94a3b8;border-radius:12px;padding:8px 6px;margin-bottom:9px">
+<div style="font:900 14px 'Segoe UI',sans-serif;color:#facc15;letter-spacing:1.5px;margin-bottom:6px;white-space:nowrap">📅 DECEMBER 2026 📅</div>
+<table style="width:100%;text-align:center;font-size:11px;border-collapse:separate;border-spacing:2px;background:#111318;border:2px solid #64748b;border-radius:8px;padding:3px">
+<tr style="color:#facc15"><th>Su</th><th>M</th><th>Tu</th><th>W</th><th>Th</th><th>F</th><th>Sa</th></tr>
+<tr><td></td><td></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+<tr><td>6</td><td>7</td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td></tr>
+<tr><td>13</td><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td></tr>
+<tr><td>20</td><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td></tr>
+<tr><td>27</td><td>28</td><td>29</td><td>30</td><td>31</td><td></td><td></td></tr>
+</table>
+</div>
+
+<div style="background:#1c2029;border-top:3px solid #94a3b8;border-bottom:3px solid #facc15;border-radius:12px;padding:8px 6px;margin-bottom:9px">
+<div style="font:900 14px 'Segoe UI',sans-serif;color:#cbd5e1;letter-spacing:1.5px;margin-bottom:6px;white-space:nowrap">🎂 BIRTHDAY LIST 🎂</div>
+<p style="margin:0;background:#111318;border-left:4px solid #facc15;border-right:4px solid #facc15;border-radius:6px;padding:5px;white-space:nowrap">🎂 @Ryan-Saxena — 08/29</p>
+</div>
+
+<div style="background:#1c2029;border-top:3px solid #facc15;border-bottom:3px solid #94a3b8;border-radius:12px;padding:8px 6px">
+<div style="font:900 13.5px 'Segoe UI',sans-serif;color:#facc15;letter-spacing:1px;margin-bottom:7px;white-space:nowrap">🏛️ JOIN HEADQUARTERS 🏛️</div>
+<div style="background:#eab308;border:2px solid #fef08a;border-radius:8px;padding:8px 4px;box-shadow:0 0 12px rgba(250,204,21,.6)"><a href="https://chess.com" style="color:#111318;text-decoration:none;font:900 13px 'Segoe UI',sans-serif;letter-spacing:.8px;white-space:nowrap">⚔️ Join HeadQuarters ⚔️</a></div>
+</div>
+</div>
+
+<script>
+  const toggleBtn = document.getElementById('toolbox-toggle');
+  const panel = document.getElementById('toolbox-panel');
+  const scanner = document.getElementById('solar-scanner');
+  const confettiLayer = document.getElementById('confetti-layer');
+
+  toggleBtn.addEventListener('click', () => {
+    panel.classList.toggle('open');
+  });
+
+  document.getElementById('btn-bg').addEventListener('click', () => {
+    document.body.classList.toggle('bg-hidden');
+  });
+
+  document.getElementById('btn-scan').addEventListener('click', () => {
+    scanner.classList.remove('scanning');
+    void scanner.offsetWidth;
+    scanner.classList.add('scanning');
+  });
+
+  document.getElementById('btn-confetti').addEventListener('click', () => {
+    const colors = ['#facc15', '#cbd5e1', '#38bdf8', '#34d399', '#f43f5e'];
+    for (let i = 0; i < 45; i++) {
+      const piece = document.createElement('div');
+      piece.className = 'confetti-piece';
+      piece.style.left = Math.random() * 100 + 'vw';
+      piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+      piece.style.animationDuration = (1.5 + Math.random() * 1.5) + 's';
+      confettiLayer.appendChild(piece);
+      setTimeout(() => piece.remove(), 3200);
+    }
+  });
+
+  document.getElementById('btn-up').addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  document.getElementById('btn-down').addEventListener('click', () => {
+    window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>
